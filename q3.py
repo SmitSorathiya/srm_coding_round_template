@@ -67,7 +67,18 @@ def find_overloaded_users(events):
         set()
     """
     # TODO: Implement your solution here
-    pass
+    from collections import defaultdict
+    user_events = defaultdict(list)
+    overloaded_users = set()
+    for user_id, timestamp in events:
+        user_events[user_id].append(timestamp)
+    for user_id, timestamps in user_events.items():
+        timestamps.sort()
+        for i in range(len(timestamps) - 2):
+            if timestamps[i + 2] - timestamps[i] < 10:
+                overloaded_users.add(user_id)
+                break
+    return overloaded_users
 
 
 if __name__ == "__main__":
